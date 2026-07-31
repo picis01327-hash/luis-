@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Pedido</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #fce4ec; margin: 0; padding: 20px; display: flex; justify-content: center; }
+    .card { background: #ffffff; width: 100%; max-width: 480px; padding: 25px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .header { text-align: center; margin-bottom: 20px; }
+    .header h2 { margin: 0; color: #d81b60; font-size: 1.4rem; }
+    .header p { color: #666; font-size: 0.9rem; margin-top: 5px; }
+    
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #333; }
+    input[type="text"], input[type="tel"], select {
+      width: 100%; padding: 12px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: #d81b60; }
+
+    /* Opciones de Radio personalizadas */
+    .radio-group { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
+    .radio-option {
+      display: flex; align-items: center; padding: 12px; border: 1.5px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    }
+    .radio-option:hover { border-color: #d81b60; background: #fff8fa; }
+    .radio-option input { margin-right: 12px; accent-color: #d81b60; }
+    
+    .btn-submit {
+      width: 100%; background: #25d366; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px;
+    }
+    .btn-submit:hover { background: #1eb956; }
+
+    /* Bloque Atendido por */
+    .atendido-box {
+      margin-top: 25px; background: #f0f4f8; border-left: 4px solid #1e88e5; padding: 12px; border-radius: 6px; text-align: center; color: #1565c0; font-weight: 600; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <h2>Completa tu Pedido</h2>
+    <p>Ingresa tus datos para coordinar el envío</p>
+  </div>
+
+  <form id="orderForm">
+    <!-- Nombres y Apellidos -->
+    <div class="form-group">
+      <label for="fullname">Nombres y Apellidos</label>
+      <input type="text" id="fullname" placeholder="Ej. María García" required>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="form-group">
+      <label for="phone">Número de WhatsApp</label>
+      <input type="tel" id="phone" placeholder="Ej. 987654321" required>
+    </div>
+
+    <!-- Tipo de Envío -->
+    <div class="form-group">
+      <label>¿Cómo quieres recibir tu pedido?</label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="Envío a Domicilio (Lima)" checked>
+          <span>Envío a Domicilio</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="Envío a Provincia (Agencia)">
+          <span>Envío a Provincia (Shalom / Olva)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="entrega" value="Recojo en Tienda">
+          <span>Recojo en Tienda</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Dirección/Detalles -->
+    <div class="form-group">
+      <label for="address">Dirección o Agencia de Destino</label>
+      <input type="text" id="address" placeholder="Ej. Av. Larco 123 u Agencia Shalom Chimbote" required>
+    </div>
+
+    <button type="submit" class="btn-submit">
+      Enviar Registro por WhatsApp
+    </button>
+  </form>
+
+  <!-- Atendido por -->
+  <div class="atendido-box">
+    Atendido por: <span id="asesor">Luis Jerson Paredes Padua  - Asesora de Ventas</span>
+  </div>
+</div>
+
+<script>
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Captura de datos
+    const nombre = document.getElementById('fullname').value;
+    const telefono = document.getElementById('phone').value;
+    const entrega = document.querySelector('input[name="entrega"]:checked').value;
+    const direccion = document.getElementById('address').value;
+    const asesor = document.getElementById('asesor').innerText;
+
+    // Mensaje formateado para WhatsApp
+    const mensaje = `*NUEVO PEDIDO REGISTRADO*%0A%0A` +
+      `*Cliente:* ${nombre}%0A` +
+      `*WhatsApp:* ${telefono}%0A` +
+      `*Tipo de Entrega:* ${entrega}%0A` +
+      `*Dirección/Agencia:* ${direccion}%0A%0A` +
+      `_Atendido por: ${asesor}_`;
+
+    // Número donde recibirás los pedidos (ejemplo Perú: 51XXXXXXXXX)
+    const numeroTienda = "51987654321"; 
+    
+    // Redirección a WhatsApp
+    window.open(`https://api.whatsapp.com/send?phone=${numeroTienda}&text=${mensaje}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
